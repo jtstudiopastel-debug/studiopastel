@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudioPastel - Identifier Ma Posture de Survie</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #4a4a4a;
+            background: white;
+        }
+
+        .page-break {
+            page-break-after: always;
+        }
+
+        /* COULEURS BRAND STUDIOPASTEL - ROSE PÂLE DU LOGO */
+        .color-primary { color: #d4a5b0; }
+        .color-secondary { color: #c4e5e0; }
+        .bg-primary { background-color: #d4a5b0; }
+        .bg-secondary { background-color: #c4e5e0; }
+        .bg-rose-pale { background-color: #e8d4de; }
+
+        /* COUVERTURE */
+        .cover {
+            text-align: center;
+            padding: 6cm 2cm;
+            background: linear-gradient(135deg, #d4a5b0 0%, #d9b0ba 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 27cm;
+        }
+
+        .logo {
+            font-size: 4em;
+            margin-bottom: 1cm;
+            font-weight: 300;
+            letter-spacing: 8px;
+        }
+
+        .brand-name {
+            font-size: 2.5em;
+            font-weight: 300;
+            letter-spacing: 6px;
+            margin-bottom: 0.5cm;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            letter-spacing: 3px;
+            margin-bottom: 3cm;
+            font-weight: 300;
+        }
+
+        .tagline {
+            font-size: 0.95em;
+            max-width: 12cm;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: 2cm;
+        }
+
+        .promise {
+            font-size: 1.1em;
+            background: rgba(255,255,255,0.15);
+            padding: 1.5cm;
+            border-radius: 8px;
+            max-width: 14cm;
+            margin-top: 2cm;
+        }
+
+        /* TITRES */
+        h1 {
+            color: #d4a5b0;
+            font-size: 2.2em;
+            margin-bottom: 0.8cm;
+            font-weight: 300;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #c4e5e0;
+            padding-bottom: 0.5cm;
+        }
+
+        h2 {
+            color: #d4a5b0;
+            font-size: 1.6em;
+            margin-top: 1.2cm;
+            margin-bottom: 0.6cm;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        h3 {
+            color: #d4a5b0;
+            font-size: 1.2em;
+            margin-top: 0.8cm;
+            margin-bottom: 0.4cm;
+            font-weight: 500;
+        }
+
+        /* CONTENU */
+        .content {
+            padding: 1.5cm;
+        }
+
+        p {
+            margin-bottom: 0.5cm;
+            text-align: justify;
+        }
+
+        .intro-section {
+            background: #e8d4de;
+            padding: 1cm;
+            border-left: 4px solid #c4e5e0;
+            margin-bottom: 1cm;
+            border-radius: 4px;
+        }
+
+        .intro-section p {
+            margin: 0;
+        }
+
+        /* BOXES */
+        .box {
+            background: white;
+            border: 2px solid #d4a5b0;
+            padding: 1cm;
+            margin: 1cm 0;
+            border-radius: 6px;
+        }
+
+        .box-title {
+            color: #d4a5b0;
+            font-weight: 600;
+            margin-bottom: 0.5cm;
+            font-size: 1.1em;
+        }
+
+        .box-content {
+            color: #4a4a4a;
+            line-height: 1.7;
+        }
+
+        /* LISTES */
+        ul, ol {
+            margin-left: 1.5cm;
+            margin-bottom: 0.8cm;
+        }
+
+        li {
+            margin-bottom: 0.3cm;
+        }
+
+        .highlight {
+            background: #e8d4de;
+            padding: 0.2cm 0.4cm;
+            border-radius: 3px;
+            color: #5a4a4a;
+        }
+
+        /* EXERCICES */
+        .exercise {
+            background: linear-gradient(to right, #f3eff1 0%, white 100%);
+            border-left: 4px solid #d4a5b0;
+            padding: 1.2cm;
+            margin: 1.2cm 0;
+            border-radius: 4px;
+            page-break-inside: avoid;
+        }
+
+        .exercise-title {
+            color: #d4a5b0;
+            font-size: 1.1em;
+            font-weight: 600;
+            margin-bottom: 0.6cm;
+            display: flex;
+            align-items: center;
+        }
+
+        .exercise-icon {
+            background: #d4a5b0;
+            width: 0.8cm;
+            height: 0.8cm;
+            border-radius: 50%;
+            margin-right: 0.5cm;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.7em;
+        }
+
+        .exercise-content {
+            color: #4a4a4a;
+            line-height: 1.7;
+            font-size: 0.95em;
+        }
+
+        .exercise-step {
+            margin: 0.5cm 0;
+            padding-left: 0.8cm;
+            border-left: 2px solid #c4e5e0;
+        }
+
+        .step-number {
+            color: #d4a5b0;
+            font-weight: 600;
+            margin-right: 0.3cm;
+        }
+
+        /* TABLEAU */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1cm 0;
+            page-break-inside: avoid;
+        }
+
+        th {
+            background: #d4a5b0;
+            color: white;
+            padding: 0.6cm;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 0.6cm;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:nth-child(even) {
+            background: #f3eff1;
+        }
+
+        /* SECTION DE DÉPART */
+        .section-start {
+            page-break-after: always;
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, #d4a5b0 0%, #d9b0ba 100%);
+            color: white;
+            padding: 1.5cm;
+            border-radius: 8px;
+            margin-bottom: 1cm;
+        }
+
+        .welcome-box h2 {
+            color: white;
+            border: none;
+            padding: 0;
+        }
+
+        /* SPACE TRAVAIL */
+        .work-space {
+            background: #fafaf8;
+            border: 2px dashed #d4a5b0;
+            padding: 1.5cm;
+            margin: 1cm 0;
+            min-height: 2.5cm;
+            border-radius: 4px;
+        }
+
+        .work-space-label {
+            color: #d4a5b0;
+            font-size: 0.85em;
+            margin-bottom: 0.3cm;
+            font-weight: 600;
+        }
+
+        /* SIGNATURE */
+        .signature-line {
+            border-bottom: 1px solid #d4a5b0;
+            width: 100%;
+            margin: 0.3cm 0;
+            min-height: 3cm;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 2cm;
+            padding-top: 1cm;
+            border-top: 2px solid #d4a5b0;
+            color: #d4a5b0;
+            font-size: 0.9em;
+        }
+
+        .centered {
+            text-align: center;
+        }
+
+        .note {
+            background: #fff9f7;
+            border-left: 4px solid #d4a5b0;
+            padding: 0.8cm;
+            margin: 1cm 0;
+            border-radius: 4px;
+            font-style: italic;
+            font-size: 0.95em;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: COUVERTURE -->
+<div class="cover page-break">
+    <div class="logo">SP</div>
+    <div class="brand-name">STUDIO PASTEL</div>
+    <div class="subtitle">Sortir du Mode Survie</div>
+    <div class="tagline">
+        Un guide bienveillant pour reconnaître tes réactions de survie<br>
+        et retrouver un premier sentiment de sécurité
+    </div>
+    <div class="promise">
+        ✨ Réduire l'alerte corporelle<br>
+        ✨ Nommer tes sensations<br>
+        ✨ Retrouver ta sécurité intérieure
+    </div>
+</div>
+
+<!-- PAGE 2: TABLE DES MATIÈRES -->
+<div class="content page-break">
+    <h1>Table des matières</h1>
+    
+    <div style="margin-top: 2cm;">
+        <p><strong>1. Bienvenue dans ce guide</strong> — 3</p>
+        <p><strong>2. Comprendre le mode survie</strong> — 4-5</p>
+        <p><strong>3. Les trois postures de survie</strong> — 6-9</p>
+        <p><strong>4. Reconnaître tes signaux corporels</strong> — 10-11</p>
+        <p><strong>5. Les exercices essentiels</strong> — 12-17</p>
+        <p style="margin-left: 1cm;">• Respiration apaisante</p>
+        <p style="margin-left: 1cm;">• Ancrage corporel</p>
+        <p style="margin-left: 1cm;">• Journal de conscience</p>
+        <p><strong>6. Ta feuille de travail personnelle</strong> — 18-19</p>
+        <p><strong>7. Ressources et bienveillance</strong> — 20</p>
+    </div>
+
+    <div class="footer">
+        <p>© 2026 StudioPastel | Créé pour les femmes en sortie de trauma</p>
+    </div>
+</div>
+
+<!-- PAGE 3: BIENVENUE -->
+<div class="content page-break">
+    <div class="welcome-box">
+        <h2>Bienvenue dans ce voyage vers ta sécurité intérieure</h2>
+    </div>
+
+    <p style="margin-top: 1.5cm; font-size: 1.05em; line-height: 1.8;">
+        Ce guide est créé <span class="highlight">spécifiquement pour toi</span>. Pour <strong>reconnaître</strong> ce qui se passe dans ton corps, pour <strong>comprendre</strong> tes réactions et pour <strong>apaiser doucement</strong> ton système nerveux.
+    </p>
+
+    <h2>Ce que tu ressentais peut-être avant</h2>
+    <div class="intro-section">
+        <p>Une tension constante… Des réactions disproportionnées… Une hypervigilance… Des pensées qui ne s'arrêtent pas… Une sensation d'être « en danger »… De la difficulté à te détendre…</p>
+    </div>
+
+    <h2>Ce guide t'offrira</h2>
+    <ul>
+        <li>🧠 <strong>Des mots pour nommer</strong> ce que tu ressens</li>
+        <li>❤️ <strong>Une compréhension</strong> de tes réactions de survie</li>
+        <li>🕯️ <strong>Des outils concrets</strong> à utiliser chaque jour</li>
+        <li>🌱 <strong>Un premier pas</strong> vers la sécurité et la paix</li>
+    </ul>
+
+    <div class="note">
+        <strong>🙏 Important :</strong> Ce guide complète un suivi professionnel. Si tu traverses une crise intense, n'hésite pas à contacter un professionnel de la santé mentale.
+    </div>
+
+    <div class="footer">
+        <p>Prends ton temps. Tu es en sécurité. Nous commençons ensemble.</p>
+    </div>
+</div>
+
+<!-- PAGE 4: COMPRENDRE LE MODE SURVIE -->
+<div class="content page-break">
+    <h1>Comprendre le mode survie</h1>
+
+    <h2>Qu'est-ce que le mode survie?</h2>
+    <div class="intro-section">
+        <p>Après un trauma, ton système nerveux entre en « mode survie ». C'est une réaction <strong>naturelle</strong> et <strong>protectrice</strong>. Ton corps essaie de te maintenir en sécurité. Mais parfois, ce système reste activé même quand le danger a disparu.</p>
+    </div>
+
+    <h2>Le système nerveux en action</h2>
+    <table>
+        <tr>
+            <th>État</th>
+            <th>Description</th>
+            <th>Ce que tu ressens</th>
+        </tr>
+        <tr>
+            <td><strong>Ventral (Sécurité)</strong></td>
+            <td>Détente, connexion, créativité</td>
+            <td>Calme, présente, connectée</td>
+        </tr>
+        <tr>
+            <td><strong>Sympathique (Combat/Fuite)</strong></td>
+            <td>Activation, vigilance, mobilisation</td>
+            <td>Anxiété, irritabilité, hyperactivité</td>
+        </tr>
+        <tr>
+            <td><strong>Parasympathique (Gel/Figement)</strong></td>
+            <td>Arrêt, protection, immobilité</td>
+            <td>Engourdissement, fatigue, vide</td>
+        </tr>
+    </table>
+
+    <h2>Pourquoi ça persiste?</h2>
+    <div class="box">
+        <div class="box-content">
+            <p><strong>Ton cerveau se souvient du danger.</strong> Même quand c'est fini, il reste programmé pour se protéger. C'est comme une alarme trop sensible qui se déclenche au moindre bruit.</p>
+            <p style="margin-top: 0.5cm;"><strong>C'est normal. C'est réparable.</strong></p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Tu n'es pas « cassée ». Tu es en survie. Et c'est réversible.</p>
+    </div>
+</div>
+
+<!-- PAGE 5: LES TROIS POSTURES DE SURVIE - PARTIE 1 -->
+<div class="content page-break">
+    <h1>Les trois postures de survie</h1>
+    <p style="margin-bottom: 1.5cm;">Reconnaître ta posture t'aide à <strong>mieux te comprendre</strong> et à <strong>répondre à tes besoins réels</strong>.</p>
+
+    <h2 style="color: #d4a5b0;">Posture 1 : Combat (Sympathique Actif)</h2>
+    <div class="box">
+        <div class="box-title">Signes physiques</div>
+        <div class="box-content">
+            <ul style="margin: 0; padding-left: 1.5cm;">
+                <li>✓ Tension dans les épaules, la mâchoire, le ventre</li>
+                <li>✓ Cœur qui s'accélère</li>
+                <li>✓ Mains froides ou moites</li>
+                <li>✓ Besoin de bouger, agitation</li>
+                <li>✓ Respiration courte et rapide</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-title">Signes émotionnels</div>
+        <div class="box-content">
+            <ul style="margin: 0; padding-left: 1.5cm;">
+                <li>✓ Irritabilité, colère soudaine</li>
+                <li>✓ Critique envers toi-même et les autres</li>
+                <li>✓ Hypervigilance</li>
+                <li>✓ Sentiment de menace ou de contrôle</li>
+                <li>✓ Anxiété persistante</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="work-space">
+        <div class="work-space-label">Ma propre expérience du « Combat »:</div>
+        <div style="min-height: 2cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 6: LES TROIS POSTURES - PARTIE 2 -->
+<div class="content page-break">
+    <h2 style="color: #d4a5b0; margin-top: 0;">Posture 2 : Fuite (Agitation et Évitement)</h2>
+    <div class="box">
+        <div class="box-title">Signes physiques</div>
+        <div class="box-content">
+            <ul style="margin: 0; padding-left: 1.5cm;">
+                <li>✓ Agitation constante, difficulté à rester assis</li>
+                <li>✓ Tremblements ou secousses involontaires</li>
+                <li>✓ Éparpillement mental</li>
+                <li>✓ Fatigue constante (ton corps brûle son énergie)</li>
+                <li>✓ Insomnies ou sommeil agité</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-title">Signes émotionnels</div>
+        <div class="box-content">
+            <ul style="margin: 0; padding-left: 1.5cm;">
+                <li>✓ Peur envahissante</li>
+                <li>✓ Besoin constant de « faire quelque chose »</li>
+                <li>✓ Procrastination ou perfectionnisme</li>
+                <li>✓ Dépendance au travail ou aux activités</li>
+                <li>✓ Difficulté à être seule avec tes pensées</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="work-space">
+        <div class="work-space-label">Ma propre expérience de la « Fuite »:</div>
+        <div style="min-height: 2cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 7: LES TROIS POSTURES - PARTIE 3 -->
+<div class="content page-break">
+    <h2 style="color: #d4a5b0; margin-top: 0;">Posture 3 : Gel/Figement (Parasympathique)</h2>
+    <div class="box">
+        <div class="box-title">Signes physiques</div>
+        <div class="box-content">
+            <ul style="margin: 0; padding-left: 1.5cm;">
+                <li>✓ Engourdissement ou vide émotionnel</li>
+                <li>✓ Corps « lourd » ou « figé »</li>
+                <li>✓ Difficultés à bouger ou à agir</li>
+                <li>✓ Dissociation (comme regarder sa vie de loin)</li>
+                <li>✓ Voix basse, difficultés à parler</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="box">
+        <div class="box-title">Signes émotionnels</div>
+        <div class="box-content">
+            <ul style="margin: 0; padding-left: 1.5cm;">
+                <li>✓ Dépression, sentiment d'absence d'espoir</li>
+                <li>✓ Absence d'émotions (ni colère, ni joie)</li>
+                <li>✓ Difficultés à prendre des décisions</li>
+                <li>✓ Isolement social spontané</li>
+                <li>✓ Sensation de « ne pas vraiment vivre »</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="work-space">
+        <div class="work-space-label">Ma propre expérience du « Gel »:</div>
+        <div style="min-height: 2cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 8: RECONNAÎTRE TES SIGNAUX CORPORELS - PARTIE 1 -->
+<div class="content page-break">
+    <h1>Reconnaître tes signaux corporels</h1>
+    <p style="margin-bottom: 1.5cm;">Ton corps parle avant ton esprit. Apprendre à l'écouter est un <strong>superpouvois</strong>.</p>
+
+    <h2>La fenêtre de tolérance</h2>
+    <div class="intro-section">
+        <p>C'est la zone où tu te sens « bien » — ni trop activée, ni trop bloquée. En sortie de trauma, cette fenêtre est <strong>très étroite</strong>. Notre travail : l'élargir graduellement.</p>
+    </div>
+
+    <h2>Tes signaux d'alerte (Hyperactivation)</h2>
+    <table>
+        <tr>
+            <th>Signal</th>
+            <th>Ce qu'il signifie</th>
+            <th>Première réaction</th>
+        </tr>
+        <tr>
+            <td>Cœur qui s'accélère</td>
+            <td>Système en alerte</td>
+            <td>Respire lentement</td>
+        </tr>
+        <tr>
+            <td>Mâchoire serrée</td>
+            <td>Tension et contrôle</td>
+            <td>Détends ta mâchoire</td>
+        </tr>
+        <tr>
+            <td>Respiration courte</td>
+            <td>Panique immédiate</td>
+            <td>Allonge ton expiration</td>
+        </tr>
+        <tr>
+            <td>Pensées qui s'accélèrent</td>
+            <td>Surcharge mentale</td>
+            <td>Change d'activité</td>
+        </tr>
+    </table>
+
+    <div class="work-space">
+        <div class="work-space-label">Mes signaux d'alerte personnels:</div>
+        <div style="min-height: 2cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 9: RECONNAÎTRE TES SIGNAUX - PARTIE 2 -->
+<div class="content page-break">
+    <h2>Tes signaux de figement/gel</h2>
+    <table>
+        <tr>
+            <th>Signal</th>
+            <th>Ce qu'il signifie</th>
+            <th>Première réaction</th>
+        </tr>
+        <tr>
+            <td>Engourdissement émotionnel</td>
+            <td>Protection contre la douleur</td>
+            <td>Touche ton corps doucement</td>
+        </tr>
+        <tr>
+            <td>Corps lourd, inerte</td>
+            <td>Immobilisation de sécurité</td>
+            <td>Bouge lentement</td>
+        </tr>
+        <tr>
+            <td>Voix très basse</td>
+            <td>Disparition de soi</td>
+            <td>Parle-toi tendrement</td>
+        </tr>
+        <tr>
+            <td>Dissociation</td>
+            <td>Évasion psychologique</td>
+            <td>Ancre-toi au moment présent</td>
+        </tr>
+    </table>
+
+    <h2>Un petit test : Où suis-je maintenant?</h2>
+    <div class="box">
+        <div class="box-content">
+            <p><strong>Fais une analyse rapide de ton corps :</strong></p>
+            <ul style="padding-left: 1.5cm;">
+                <li>✓ Cœur lent ou rapide? <span style="border-bottom: 1px solid #d4a5b0;">_______________</span></li>
+                <li>✓ Respiration profonde ou superficielle? <span style="border-bottom: 1px solid #d4a5b0;">_______________</span></li>
+                <li>✓ Émotions présentes ou absentes? <span style="border-bottom: 1px solid #d4a5b0;">_______________</span></li>
+                <li>✓ Corps lourd ou léger? <span style="border-bottom: 1px solid #d4a5b0;">_______________</span></li>
+                <li>✓ Présente dans le moment ou ailleurs? <span style="border-bottom: 1px solid #d4a5b0;">_______________</span></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="note">
+        <strong>📌 Prends note mentale de ta réponse.</strong> Tu développes une conscience de toi-même, c'est déjà une victoire.
+    </div>
+</div>
+
+<!-- PAGE 10: EXERCICE 1 - RESPIRATION -->
+<div class="content page-break">
+    <h1>Les exercices essentiels</h1>
+
+    <div class="exercise">
+        <div class="exercise-title">
+            <div class="exercise-icon">1</div>
+            Respiration 4-7-8 : La plus puissante
+        </div>
+        <div class="exercise-content">
+            <p style="margin-bottom: 0.8cm;"><strong>Quand l'utiliser :</strong> Quand tu sens l'alerte monter, la panique, l'anxiété, avant de dormir.</p>
+            
+            <div class="exercise-step">
+                <span class="step-number">Étape 1 :</span>
+                Expire complètement par la bouche
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">Étape 2 :</span>
+                Ferme la bouche, inspire par le nez en comptant : 1-2-3-4
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">Étape 3 :</span>
+                Retiens ta respiration en comptant : 1-2-3-4-5-6-7
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">Étape 4 :</span>
+                Expire lentement par la bouche en comptant : 1-2-3-4-5-6-7-8
+            </div>
+
+            <p style="margin-top: 1cm; font-size: 0.95em;">
+                <strong>Répète 5 à 10 fois.</strong> Cette respiration signale à ton corps que tu es en sécurité. C'est puissant, simple et disponible n'importe où.
+            </p>
+        </div>
+    </div>
+
+    <div class="work-space">
+        <div class="work-space-label">Mon expérience avec cet exercice:</div>
+        <div style="min-height: 1.8cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 11: EXERCICE 2 - ANCRAGE -->
+<div class="content page-break">
+    <div class="exercise">
+        <div class="exercise-title">
+            <div class="exercise-icon">2</div>
+            Ancrage corporel : Les 5 sens dans le présent
+        </div>
+        <div class="exercise-content">
+            <p style="margin-bottom: 0.8cm;"><strong>Quand l'utiliser :</strong> Quand tu te dissocies, que tu te « sens loin », pendant une crise d'anxiété.</p>
+            
+            <div class="exercise-step">
+                <span class="step-number">1. Vois :</span>
+                Nomme 5 choses que tu vois autour de toi. « Je vois un mur blanc, une plante… »
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">2. Touche :</span>
+                Nomme 4 choses que tu touches. « Je touche mon fauteuil, mon tissu… »
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">3. Écoute :</span>
+                Nomme 3 sons. « J'entends des oiseaux, mon souffle… »
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">4. Sens :</span>
+                Nomme 2 odeurs. « Je sens le café, la nature… »
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">5. Goûte :</span>
+                Nomme 1 goût. « Je goûte mon eau, ma respiration… »
+            </div>
+
+            <p style="margin-top: 1cm; font-size: 0.95em;">
+                <strong>Effet :</strong> Cet exercice te ramène ici et maintenant. Il désactive le système de survie et active ta conscience présente.
+            </p>
+        </div>
+    </div>
+
+    <div class="work-space">
+        <div class="work-space-label">Mes 5 sensations maintenant:</div>
+        <div style="min-height: 1.8cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 12: EXERCICE 3 - JOURNAL -->
+<div class="content page-break">
+    <div class="exercise">
+        <div class="exercise-title">
+            <div class="exercise-icon">3</div>
+            Journal de conscience : Dialoguer avec ton corps
+        </div>
+        <div class="exercise-content">
+            <p style="margin-bottom: 0.8cm;"><strong>Quand l'utiliser :</strong> Chaque soir ou quand tu as besoin de comprendre une émotion intense.</p>
+            
+            <p style="margin-bottom: 0.8cm;"><strong>Le processus (15 minutes) :</strong></p>
+            
+            <div class="exercise-step">
+                <span class="step-number">1. Respire :</span>
+                Commence par 5 respirations profondes
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">2. Analyse :</span>
+                Analyse ton corps de haut en bas. Où sens-tu de la tension? De la chaleur?
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">3. Écris :</span>
+                Écris sans filtrer : « Je ressens… dans mon… C'est comme… ». Laisse couler.
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">4. Demande :</span>
+                « Qu'essaies-tu de me dire? » Écris la réponse sans censure.
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">5. Remercie :</span>
+                Remercie ton corps de t'avoir protégée. Pose la main sur ton cœur.
+            </div>
+
+            <p style="margin-top: 1cm; font-size: 0.95em;">
+                <strong>Le secret :</strong> Tu n'écris pas pour un lecteur. Tu écris pour <strong>toi</strong>, pour comprendre.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 13: EXERCICE 4 - GROUNDING TACTILE -->
+<div class="content page-break">
+    <div class="exercise">
+        <div class="exercise-title">
+            <div class="exercise-icon">4</div>
+            Grounding tactile : Te ramener à la terre
+        </div>
+        <div class="exercise-content">
+            <p style="margin-bottom: 0.8cm;"><strong>Quand l'utiliser :</strong> Quand tu as besoin d'une « réinitialisation » rapide (2 minutes).</p>
+            
+            <p style="margin-bottom: 0.8cm;"><strong>3 variations simples :</strong></p>
+            
+            <div class="exercise-step">
+                <span class="step-number">Variation 1 — Eau froide :</span>
+                Mets tes mains ou ton visage sous l'eau froide. 30 secondes. Ressens la sensation de « retour ».
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">Variation 2 — Glaçon :</span>
+                Tiens un glaçon dans ta main. La sensation froide te ramène au présent instantanément.
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">Variation 3 — Pieds sur le sol :</span>
+                Enlève tes chaussures. Sens ton poids sur la terre ou le sol. 1 minute. C'est un ancrage puissant.
+            </div>
+
+            <p style="margin-top: 1cm; font-size: 0.95em;">
+                <strong>Pourquoi ça marche :</strong> Une sensation physique intense « réinitialise » ton système nerveux. C'est comme un redémarrage.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 14: EXERCICE 5 - AUTO-COMPASSION -->
+<div class="content page-break">
+    <div class="exercise">
+        <div class="exercise-title">
+            <div class="exercise-icon">5</div>
+            Auto-compassion : La main sur le cœur
+        </div>
+        <div class="exercise-content">
+            <p style="margin-bottom: 0.8cm;"><strong>Quand l'utiliser :</strong> Quand tu sens de la honte, de l'auto-critique, de la douleur.</p>
+            
+            <p style="margin-bottom: 0.8cm;"><strong>Le processus (5 minutes) :</strong></p>
+            
+            <div class="exercise-step">
+                <span class="step-number">1. Reconnais :</span>
+                « Je souffre en ce moment. » Simple, vrai, sans dramatiser.
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">2. Normalise :</span>
+                « Je ne suis pas seule. D'autres femmes souffrent aussi. C'est une partie de l'expérience humaine. »
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">3. Place ta main :</span>
+                Mets ta main sur ton cœur ou ton ventre. Sens la chaleur et le contact.
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">4. Parle-toi :</span>
+                « Je vois ta douleur. Tu as de la valeur. Je t'aime malgré tout. Je suis ici pour toi. »
+            </div>
+            <div class="exercise-step">
+                <span class="step-number">5. Reste :</span>
+                Reste quelques minutes. Sens la chaleur. La présence. L'amour de toi pour toi-même.
+            </div>
+
+            <p style="margin-top: 1cm; font-size: 0.95em;">
+                <strong>Cette posture est ta plus grande alliée.</strong> La critique n'a jamais guéri personne. La tendresse, oui.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 15: LES INTERVENTIONS AU QUOTIDIEN -->
+<div class="content page-break">
+    <h1>Interventions concrètes au quotidien</h1>
+
+    <h2>Le matin : Réveille-toi en douceur</h2>
+    <div class="box">
+        <div class="box-content">
+            <ul style="padding-left: 1.5cm;">
+                <li>✓ <strong>Ne regarde pas ton téléphone immédiatement.</strong> Reste au lit 2 minutes.</li>
+                <li>✓ <strong>Respire :</strong> 5 respirations profondes avant de te lever.</li>
+                <li>✓ <strong>Analyse ton corps :</strong> « Comment es-tu ce matin? »</li>
+                <li>✓ <strong>Affirmation :</strong> « Je suis en sécurité. Je peux gérer cette journée. »</li>
+                <li>✓ <strong>Hydrate-toi :</strong> Un verre d'eau tiède avec du citron.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>En journée : Prends des pauses</h2>
+    <div class="box">
+        <div class="box-content">
+            <ul style="padding-left: 1.5cm;">
+                <li>✓ <strong>Toutes les 90 minutes :</strong> Une pause de 5 minutes minimum.</li>
+                <li>✓ <strong>Étire-toi légèrement :</strong> Détends tes épaules, ta mâchoire, ton cou.</li>
+                <li>✓ <strong>Ouvre une fenêtre :</strong> Air frais, lumière naturelle.</li>
+                <li>✓ <strong>Bois de l'eau :</strong> L'hydratation aide le système nerveux.</li>
+                <li>✓ <strong>Vérification :</strong> « Suis-je encore dans ma fenêtre de tolérance? »</li>
+            </ul>
+        </div>
+    </div>
+
+    <h2>Le soir : Prépare ton sommeil</h2>
+    <div class="box">
+        <div class="box-content">
+            <ul style="padding-left: 1.5cm;">
+                <li>✓ <strong>2-3 heures avant le lit :</strong> Éteins les écrans (lumière bleue = alerte).</li>
+                <li>✓ <strong>Journal du jour :</strong> 3 choses pour lesquelles tu es reconnaissante.</li>
+                <li>✓ <strong>Respiration 4-7-8 :</strong> Avant de dormir (5 fois).</li>
+                <li>✓ <strong>Chambre fraîche et sombre :</strong> Ton système nerveux a besoin d'un signal clair.</li>
+                <li>✓ <strong>Donne-toi du crédit :</strong> « Je l'ai fait. Je suis fière. »</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 16: TA FEUILLE DE TRAVAIL - PARTIE 1 -->
+<div class="content page-break">
+    <h1>Ta feuille de travail personnelle</h1>
+    <p style="margin-bottom: 1.5cm; font-style: italic;">Complète cette section pour créer <strong>ton guide personnel</strong> de sortie de survie.</p>
+
+    <h2>1. Identifier ma posture dominante</h2>
+    <div class="box">
+        <div class="box-title">Laquelle te décrit le plus?</div>
+        <div class="box-content">
+            <p>
+                ☐ Combat (tension, colère, hypervigilance)<br>
+                ☐ Fuite (agitation, peur, évitement)<br>
+                ☐ Gel (engourdissement, vide, fatigue)
+            </p>
+            <p style="margin-top: 0.5cm;"><strong>Elle domine chez moi parce que :</strong></p>
+        </div>
+    </div>
+
+    <div class="work-space">
+        <div style="min-height: 1.5cm;"></div>
+    </div>
+
+    <h2>2. Mes trois signaux d'alerte personnels</h2>
+    <div class="box">
+        <div class="box-content">
+            <p><strong>Quand j'entre en mode survie, je remarque :</strong></p>
+            <p style="margin-top: 0.8cm;">Signal 1 : <span style="border-bottom: 1px solid #d4a5b0; display: inline-block; width: 10cm;"></span></p>
+            <p style="margin-top: 0.4cm;">Signal 2 : <span style="border-bottom: 1px solid #d4a5b0; display: inline-block; width: 10cm;"></span></p>
+            <p style="margin-top: 0.4cm;">Signal 3 : <span style="border-bottom: 1px solid #d4a5b0; display: inline-block; width: 10cm;"></span></p>
+        </div>
+    </div>
+
+    <h2>3. Mon rituel du matin en 3 étapes</h2>
+    <div class="work-space">
+        <div class="work-space-label">Je fais chaque matin:</div>
+        <div style="min-height: 2.5cm;"></div>
+    </div>
+</div>
+
+<!-- PAGE 17: TA FEUILLE DE TRAVAIL - PARTIE 2 -->
+<div class="content page-break">
+    <h2>4. Mon exercice « incontournable » pour les crises</h2>
+    <div class="box">
+        <div class="box-content">
+            <p><strong>Quand je sens que ça monte, je fais :</strong></p>
+            <p style="margin-top: 0.8cm; border-bottom: 1px solid #d4a5b0; min-height: 1.5cm;"></p>
+        </div>
+    </div>
+
+    <h2>5. Mes lieux de sécurité</h2>
+    <div class="box">
+        <div class="box-content">
+            <p><strong>Les endroits où je me sens réellement en sécurité :</strong></p>
+            <p style="margin-top: 0.8cm; border-bottom: 1px solid #d4a5b0; min-height: 1.5cm;"></p>
+        </div>
+    </div>
+
+    <h2>6. Mes personnes de confiance</h2>
+    <div class="box">
+        <div class="box-content">
+            <p><strong>Les personnes vers qui je peux me tourner :</strong></p>
+            <p style="margin-top: 0.8cm; border-bottom: 1px solid #d4a5b0; min-height: 1.5cm;"></p>
+        </div>
+    </div>
+
+    <h2>7. Mon engagement envers moi-même</h2>
+    <div class="box" style="background: linear-gradient(to right, #f3eff1 0%, white 100%);">
+        <div class="box-content">
+            <p style="font-size: 1.05em;"><strong>À partir d'aujourd'hui, je m'engage à :</strong></p>
+            <p style="margin-top: 0.8cm; border-bottom: 1px solid #d4a5b0; min-height: 2.5cm;"></p>
+        </div>
+    </div>
+</div>
+
+<!-- PAGE 18: RESSOURCES ET BIENVEILLANCE -->
+<div class="content page-break">
+    <h1>Ressources et bienveillance</h1>
+
+    <div class="welcome-box">
+        <h2 style="color: white; border: none; padding: 0; margin: 0;">Tu as du courage</h2>
+    </div>
+
+    <p style="margin-top: 1.5cm; font-size: 1.05em; line-height: 1.8;">
+        Le simple fait que tu aies complété ce guide montre <strong>ton engagement envers toi-même</strong>. Tu n'as pas abandonné. Tu cherches des outils. Tu veux guérir.
+    </p>
+
+    <h2>Rappels essentiels</h2>
+    <div class="box">
+        <div class="box-content">
+            <p>✨ <strong>La guérison n'est pas linéaire.</strong> Tu auras des bons jours et des jours difficiles. C'est normal.</p>
+            <p style="margin-top: 0.5cm;">✨ <strong>Les exercices ne remplacent pas un professionnel.</strong> Mais ce sont des outils puissants pour ENTRE les séances.</p>
+            <p style="margin-top: 0.5cm;">✨ <strong>La patience est ta meilleure alliée.</strong> Ton système nerveux s'est construit en mode survie pendant des mois ou des années. Il lui faut du temps pour se recalibrer.</p>
+            <p style="margin-top: 0.5cm;">✨ <strong>Tu es plus forte que tu ne le crois.</strong> Vraiment. Le trauma ne définit pas qui tu es.</p>
+        </div>
+    </div>
+
+    <h2>Si tu as besoin d'aide immédiate</h2>
+    <div class="note">
+        <p><strong>🆘 Ressources d'urgence :</strong></p>
+        <ul style="padding-left: 1.5cm; margin-top: 0.5cm;">
+            <li>Appelle un professionnel de la santé mentale</li>
+            <li>Rends-toi aux urgences si tu sens que tu es en danger</li>
+            <li>Contacte une ligne d'écoute : ils sont formés et bienveillants</li>
+        </ul>
+    </div>
+
+    <div class="footer" style="margin-top: 2.5cm;">
+        <p style="font-size: 1em;">Tu n'es pas seule. Tu n'es pas « cassée ».<br>
+        <strong>Tu es en chemin.</strong></p>
+        <p style="margin-top: 1cm; font-size: 0.9em;">© 2026 StudioPastel<br>
+        Créé avec cœur pour les femmes qui rêvent de sortir du mode survie</p>
+    </div>
+</div>
+
+<!-- PAGE 19: NOTES PERSONNELLES -->
+<div class="content page-break">
+    <h1>Espace notes personnelles</h1>
+    <p style="margin-bottom: 1.5cm; color: #d4a5b0; font-style: italic;">Utilise cet espace pour tes réflexions, tes découvertes, tes avancées.</p>
+
+    <div style="min-height: 20cm; border: 2px dashed #d4a5b0; padding: 1cm; border-radius: 4px; background: #fafaf8;">
+    </div>
+</div>
+
+<!-- PAGE 20: FEUILLE DE SUIVI -->
+<div class="content">
+    <h1>Ma feuille de suivi hebdomadaire</h1>
+    <p style="margin-bottom: 1.5cm;">Chaque semaine, note comment tu progresses avec les exercices et ton ressenti.</p>
+
+    <table style="font-size: 0.9em;">
+        <tr>
+            <th>Semaine</th>
+            <th>Exercices faits</th>
+            <th>Posture dominante</th>
+            <th>Niveau d'alerte (1-10)</th>
+            <th>Notes personnelles</th>
+        </tr>
+        <tr>
+            <td style="height: 2.5cm; vertical-align: top;">Sem 1</td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+        </tr>
+        <tr>
+            <td style="height: 2.5cm; vertical-align: top;">Sem 2</td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+        </tr>
+        <tr>
+            <td style="height: 2.5cm; vertical-align: top;">Sem 3</td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+        </tr>
+        <tr>
+            <td style="height: 2.5cm; vertical-align: top;">Sem 4</td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+            <td style="height: 2.5cm; vertical-align: top;"></td>
+        </tr>
+    </table>
+
+    <div class="footer" style="margin-top: 3cm;">
+        <p style="font-size: 1.1em; color: #d4a5b0; font-weight: 500;">
+            ✨ Chaque jour compte. Chaque pas compte. Tu avances. ✨
+        </p>
+        <p style="margin-top: 1.5cm; font-size: 0.85em;">
+            StudioPastel | Ton chemin vers la sécurité et la paix<br>
+            <strong>Créé spécialement pour les femmes en sortie de trauma</strong>
+        </p>
+    </div>
+</div>
+
+</body>
+</html>
